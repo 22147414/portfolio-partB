@@ -67,6 +67,7 @@ function displayProducts(products) {
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
 async function loadProducts() {
+  showLoading();
   try {
     hideError();
     const products = await fetchProducts();
@@ -74,6 +75,8 @@ async function loadProducts() {
   } catch (error) {
     console.error(error);
     showError('Unable to load products. Please check your connection and try again.');
+  } finally {
+    hideLoading();
   }
 }
 
