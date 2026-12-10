@@ -2,16 +2,16 @@ import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
 import ProductCard from './components/ProductCard.jsx'
 import ProductList from './components/ProductList.jsx'
-// TODO Task 4: import ProductStats here
+import ProductStats from './components/ProductStats.jsx'
 
 // Sample data taken from product API https://dummyjson.com/products— used in Tasks 1–5
 const PRODUCTS = [
-  { id: 1, title: 'Essence Mascara Lash Princess',  category: 'beauty', stock: 5, availabilityStatus: 'In Stock'},
-  { id: 2, title: 'Eyeshadow Palette with Mirror',  category: 'beauty', stock: 34, availabilityStatus: 'In Stock'},
-  { id: 3, title: 'Powder Canister', category: 'beauty', stock: 89, availabilityStatus: 'In Stock'},
-  { id: 4, title: 'Red Lipstick', category: 'beauty', stock: 91, availabilityStatus: 'In Stock'},
-  { id: 5, title: 'Calvin Klein CK One', category: 'fragrances', stock: 29, availabilityStatus: 'Low Stock'},
-  { id: 6, title: 'Chanel Coco Noir Eau De', category: 'fragrances', stock: 58, availabilityStatus: 'Low Stock'},
+  { id: 1, title: 'Essence Mascara Lash Princess', category: 'beauty', stock: 5, availabilityStatus: 'In Stock' },
+  { id: 2, title: 'Eyeshadow Palette with Mirror', category: 'beauty', stock: 34, availabilityStatus: 'In Stock' },
+  { id: 3, title: 'Powder Canister', category: 'beauty', stock: 89, availabilityStatus: 'In Stock' },
+  { id: 4, title: 'Red Lipstick', category: 'beauty', stock: 91, availabilityStatus: 'In Stock' },
+  { id: 5, title: 'Calvin Klein CK One', category: 'fragrances', stock: 29, availabilityStatus: 'Low Stock' },
+  { id: 6, title: 'Chanel Coco Noir Eau De', category: 'fragrances', stock: 58, availabilityStatus: 'Low Stock' },
 ];
 
 function App() {
@@ -20,6 +20,7 @@ function App() {
   return (
     <div className="app">
       <Header title="Product Directory" />
+      <ProductStats products={PRODUCTS} />
       <ProductList products={PRODUCTS} />
       {/*
         Warm-up: Header is already imported above.
