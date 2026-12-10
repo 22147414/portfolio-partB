@@ -35,13 +35,19 @@
 // Don't forget to export the component at the bottom of the file.
 
 function ProductStats({ products }) {
+  // .length counts items in an array. .filter() keeps only the items that match, then .length counts them
+  // Count all the products, the beauty ones, and the low stock ones
   const totalProducts = products.length;
   const beautyCount = products.filter(product => product.category === 'beauty').length;
   const lowStockCount = products.filter(product => product.availabilityStatus === 'Low Stock').length;
+  // Ternary: if totalProducts is 0, use 0 so we don't divide by zero. Otherwise work out the % and round it
+  // Work out what percentage of products are beauty (4 out of 6 = 67%)
   const beautyRate = totalProducts === 0 ? 0 : Math.round((beautyCount / totalProducts) * 100);
 
   return (
     <div className="product-stats">
+      {/* Each stat block has a stat-value (the number) and a stat-label (what it means)*/}
+      {/* These boxes show the numbers we worked out above */}
       <div className="stat">
         <span className="stat-value">{totalProducts}</span>
         <span className="stat-label">Total Products</span>
@@ -54,6 +60,8 @@ function ProductStats({ products }) {
         <span className="stat-value">{lowStockCount}</span>
         <span className="stat-label">Low Stock</span>
       </div>
+      {/* Extension 2: shows beautyRate with a % sign after it */}
+      {/* The 4th box shows what percentage of products are beauty */}
       <div className="stat">
         <span className="stat-value">{beautyRate}%</span>
         <span className="stat-label">Beauty Rate</span>
@@ -62,4 +70,6 @@ function ProductStats({ products }) {
   );
 }
 
+// Export ProductStats so App.jsx can import and use it
+// Share this component so other files can use it
 export default ProductStats;
