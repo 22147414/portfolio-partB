@@ -28,13 +28,17 @@ function hideError() {
 
 // ── Task 1 – fetchProducts ──────────────────────────────────────────────────────
 
+// Get the products from the online API
 async function fetchProducts() {
+  // Ask the API for the products and wait for the reply 
   const response = await fetch('https://dummyjson.com/products');
 
+  // If the server returned an error, throw an error
   if (!response.ok) {
     throw new Error('Request failed with status ' + response.status);
   }
 
+  // Turn the response into data and return the products
   const data = await response.json();
   return data.products;
 }
@@ -42,11 +46,14 @@ async function fetchProducts() {
 
 // ── Task 2 – displayProducts ────────────────────────────────────────────────────
 
+// Build a card on the page for each product
 function displayProducts(products) {
   const container = document.getElementById('product-list');
   container.innerHTML = '';
 
+  // Loop through each product
   products.forEach(function (product) {
+    // Create the card, title and category for this product
     const card = document.createElement('div');
     card.className = 'product-card';
 
@@ -57,6 +64,7 @@ function displayProducts(products) {
     category.className = 'category';
     category.textContent = product.category;
 
+    // Put the title and category in the card, then add the card to the page
     card.appendChild(title);
     card.appendChild(category);
     container.appendChild(card);
@@ -66,16 +74,20 @@ function displayProducts(products) {
 
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
+// Main function: loading, fetching, showing and handling errors
 async function loadProducts() {
   showLoading();
   try {
+    // Try to get the products and show them
     hideError();
     const products = await fetchProducts();
     displayProducts(products);
   } catch (error) {
+    // If something went wrong, log it and show an error message
     console.error(error);
     showError('Unable to load products. Please check your connection and try again.');
   } finally {
+    // Always hide the loading message at the end
     hideLoading();
   }
 }
@@ -83,4 +95,5 @@ async function loadProducts() {
 
 // ── Initialisation ───────────────────────────────────────────────────────────
 
+// Start loading the products when the page opens
 loadProducts();
