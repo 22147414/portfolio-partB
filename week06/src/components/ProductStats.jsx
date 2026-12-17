@@ -52,10 +52,12 @@ function ProductStats({ products }) {
         <span className="stat-value">{totalProducts}</span>
         <span className="stat-label">Total Products</span>
       </div>
+      {/* Number of beauty products (4) */}
       <div className="stat">
         <span className="stat-value">{beautyCount}</span>
         <span className="stat-label">Beauty</span>
       </div>
+      {/* Number of low stock products (2) */}
       <div className="stat">
         <span className="stat-value">{lowStockCount}</span>
         <span className="stat-label">Low Stock</span>
